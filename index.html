@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SnowCommute — a 30-second snow-morning decision tool for students in snow country. Go, go carefully, or leave early: one clear verdict.">
+<title>SnowCommute — Safe School Commute Navigator</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <h1><span aria-hidden="true">❄</span> SnowCommute</h1>
+    <p class="tagline">Safe school commute navigator for snow-country students</p>
+    <p class="sub">One 30-second check every snowy morning: <strong>Go</strong>, <strong>Go carefully</strong>, or <strong>Leave early</strong>.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 1. Morning Check -->
+  <section class="card" id="morning-check" aria-labelledby="mc-heading">
+    <h2 id="mc-heading">1. Morning Check <span class="badge">30 seconds</span></h2>
+
+    <fieldset>
+      <legend>How do you usually get to school?</legend>
+      <div class="chips" id="transport-chips" role="radiogroup" aria-label="Transport type">
+        <button type="button" class="chip selected" data-transport="walk" role="radio" aria-checked="true">🚶 Walk</button>
+        <button type="button" class="chip" data-transport="bicycle" role="radio" aria-checked="false">🚲 Bicycle</button>
+        <button type="button" class="chip" data-transport="bus" role="radio" aria-checked="false">🚌 Bus</button>
+        <button type="button" class="chip" data-transport="train" role="radio" aria-checked="false">🚆 Train + walk</button>
+      </div>
+    </fieldset>
+
+    <label class="field" for="snowfall">
+      Snowfall since last night
+      <select id="snowfall">
+        <option value="none">None / clear</option>
+        <option value="light">Light (under 5 cm)</option>
+        <option value="moderate" selected>Moderate (5–15 cm)</option>
+        <option value="heavy">Heavy (over 15 cm)</option>
+      </select>
+    </label>
+
+    <label class="check"><input type="checkbox" id="icy" checked> Sidewalks look icy / frozen</label>
+    <label class="check"><input type="checkbox" id="wind"> Strong wind / blowing snow</label>
+    <label class="check" id="delay-row"><input type="checkbox" id="delayed"> My train / bus line is delayed or suspended <span class="hint">(check the official status page, then tick this — SnowCommute never guesses live data)</span></label>
+
+    <div class="scenario-row">
+      <span>Try a sample Sapporo morning:</span>
+      <div class="chips" id="scenario-chips"></div>
+    </div>
+
+    <div class="verdict" id="verdict" aria-live="polite">
+      <p class="verdict-label" id="verdict-label">—</p>
+      <p class="verdict-score">Risk score: <strong id="verdict-score">–</strong> / 100</p>
+      <p class="verdict-action" id="verdict-action"></p>
+      <ul class="verdict-reasons" id="verdict-reasons"></ul>
+    </div>
+  </section>
+
+  <!-- 2. Hazard Notes -->
+  <section class="card" aria-labelledby="hz-heading">
+    <h2 id="hz-heading">2. Route Hazard Notes</h2>
+    <p class="hint">Snow-country hazards students actually meet — and one plain-language action for each.</p>
+    <ul class="hazards" id="hazard-list"></ul>
+  </section>
+
+  <!-- 3. My Commute Card -->
+  <section class="card" aria-labelledby="cc-heading">
+    <h2 id="cc-heading">3. My Commute Card</h2>
+    <p class="hint">Saved only in this browser (localStorage). Nothing leaves your device.</p>
+    <label class="field" for="route-name">Normal route <input type="text" id="route-name" placeholder="e.g. Walk to the station, then the subway" autocomplete="off"></label>
+    <label class="field" for="usual-minutes">Usual travel time (minutes) <input type="number" id="usual-minutes" min="1" max="300" value="35"></label>
+    <label class="field" for="usual-leave">Usual departure time <input type="time" id="usual-leave" value="07:25"></label>
+    <label class="field" for="backup-route">Backup route <input type="text" id="backup-route" placeholder="e.g. City bus from the stop by the park" autocomplete="off"></label>
+    <button type="button" class="primary" id="save-card">Save my card</button>
+    <p class="adjusted" id="adjusted-time" aria-live="polite"></p>
+  </section>
+
+  <!-- 4. Family Share -->
+  <section class="card" aria-labelledby="fs-heading">
+    <h2 id="fs-heading">4. Family Share Text</h2>
+    <p class="hint">One tap builds a short message you can paste into any messaging app. No account, no integration.</p>
+    <textarea id="share-text" rows="3" readonly></textarea>
+    <button type="button" class="primary" id="copy-share">Copy message</button>
+    <span class="copied" id="copied-note" aria-live="polite"></span>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p>SnowCommute — built for Cosmo Hacks 2026, Middle/High School division. Static site: no server, no account, no tracking. Scoring rules are transparent in <code>js/data.js</code> / <code>data/scoring.json</code>.</p>
+  <p class="hint">SnowCommute does not provide live weather or live train data. Always follow official announcements and your school's instructions.</p>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
