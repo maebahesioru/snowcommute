@@ -67,4 +67,4 @@ AI tools were used to help write and review code for this project. The scoring r
 
 ## License
 
-MIT — see `LICENSE` if included, otherwise treat the code as MIT-licensed sample hackathon work.
+MIT — see `LICENSE` in this repository.
